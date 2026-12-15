@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-handotai-actor
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.handotaiactordescriptor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-handotai-actor")
+  (:iri-base "https://itonami.cloud/ns/handotai-actor-descriptor#")
+
+  (class :handotai-actor-descriptor/ActorDescriptor
+    (:extends [:kotoba/Resource])
+    (:implements [:handotai-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :handotai-actor-descriptor/entityId)
+    (:required [:handotai-actor-descriptor/entityId :handotai-actor-descriptor/didWeb :handotai-actor-descriptor/westPath :handotai-actor-descriptor/originFamily :handotai-actor-descriptor/isicRev5Code :handotai-actor-descriptor/domainSlug :handotai-actor-descriptor/riskLevel])
+    (:invariant "An ActorDescriptor must never contain implementation artifacts; it declares identity and requirements only.")
+    (:meaning "governor"))
+
+  (class :handotai-actor-descriptor/PipelineDeclaration
+    (:extends [:kotoba/Resource])
+    (:implements [:handotai-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :handotai-actor-descriptor/entityId)
+    (:required [:handotai-actor-descriptor/entityId :handotai-actor-descriptor/pipelineName :handotai-actor-descriptor/triggerType :handotai-actor-descriptor/triggerTopic :handotai-actor-descriptor/requiresCapabilities :handotai-actor-descriptor/isActive])
+    (:invariant "Every PipelineDeclaration must reference a valid triggerType and list at least one required capability.")
+    (:meaning "validator"))
+
+  (class :handotai-actor-descriptor/MeshComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:handotai-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :handotai-actor-descriptor/entityId)
+    (:required [:handotai-actor-descriptor/entityId :handotai-actor-descriptor/componentName :handotai-actor-descriptor/sourcePath :handotai-actor-descriptor/scale :handotai-actor-descriptor/placementSpread :handotai-actor-descriptor/placementTier :handotai-actor-descriptor/requiresCapabilities])
+    (:invariant "A MeshComponent's placementTier must be one of edge or core; spread must be zone or node.")
+    (:meaning "enforcer"))
+
+  (class :handotai-actor-descriptor/VerificationCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:handotai-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :handotai-actor-descriptor/entityId)
+    (:required [:handotai-actor-descriptor/entityId :handotai-actor-descriptor/checkName :handotai-actor-descriptor/requiresNetwork :handotai-actor-descriptor/lastResult :handotai-actor-descriptor/lastRunAt])
+    (:invariant "All structural checks (requiresNetwork=false) must pass before any network-dependent check executes.")
+    (:meaning "auditor"))
+
+  (class :handotai-actor-descriptor/IdentityClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:handotai-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :handotai-actor-descriptor/entityId)
+    (:required [:handotai-actor-descriptor/entityId :handotai-actor-descriptor/claimType :handotai-actor-descriptor/claimSubject :handotai-actor-descriptor/claimPredicate :handotai-actor-descriptor/claimObject])
+    (:invariant "An IdentityClaim must resolve to a known west path or DID; orphan claims are rejected.")
+    (:meaning "witness"))
+
+  (relation :handotai-actor-descriptor/declaresPipeline
+    (:from :handotai-actor-descriptor/ActorDescriptor)
+    (:to :handotai-actor-descriptor/PipelineDeclaration)
+    (:foreign-key :handotai-actor-descriptor/entityId))
+
+  (relation :handotai-actor-descriptor/hostsMeshComponent
+    (:from :handotai-actor-descriptor/ActorDescriptor)
+    (:to :handotai-actor-descriptor/MeshComponent)
+    (:foreign-key :handotai-actor-descriptor/entityId))
+
+  (relation :handotai-actor-descriptor/verifiedByCheck
+    (:from :handotai-actor-descriptor/ActorDescriptor)
+    (:to :handotai-actor-descriptor/VerificationCheck)
+    (:foreign-key :handotai-actor-descriptor/entityId))
+
+  (relation :handotai-actor-descriptor/assertsIdentityClaim
+    (:from :handotai-actor-descriptor/ActorDescriptor)
+    (:to :handotai-actor-descriptor/IdentityClaim)
+    (:foreign-key :handotai-actor-descriptor/entityId))
+
+  (relation :handotai-actor-descriptor/triggersPipeline
+    (:from :handotai-actor-descriptor/MeshComponent)
+    (:to :handotai-actor-descriptor/PipelineDeclaration)
+    (:foreign-key :handotai-actor-descriptor/entityId))
+
+  (action :handotai-actor-descriptor/register-actor-descriptor
+    (:target :handotai-actor-descriptor/ActorDescriptor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an actor descriptor record with DID, ISIC code, and origin family."))
+
+  (action :handotai-actor-descriptor/declare-pipeline
+    (:target :handotai-actor-descriptor/PipelineDeclaration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new pipeline declaration to an actor's manifest with trigger and capability requirements."))
+
+  (action :handotai-actor-descriptor/run-verification-check
+    (:target :handotai-actor-descriptor/VerificationCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a structural or network verification check and record the result."))
+
+  (action :handotai-actor-descriptor/assert-identity-claim
+    (:target :handotai-actor-descriptor/IdentityClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new identity or provenance claim about the actor."))
+
+  (action :handotai-actor-descriptor/deactivate-pipeline
+    (:target :handotai-actor-descriptor/PipelineDeclaration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a pipeline declaration as inactive without deleting it."))
+
+)
