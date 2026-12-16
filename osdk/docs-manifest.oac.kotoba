@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-handotai-actor
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.handotaiactordescriptor.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-handotai-actor")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 10030)
+    (:md/sha256 "ceda4df228441ad91078821c17b2d4b51b18d832bac412379bee31df383971d2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5413)
+    (:md/sha256 "c2b32868fe99811bef44147da83f4f4f0bc02e921e00ab0751adc464df7e4f43"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-descriptor-surface-not-implementation.md")
+    (:md/role :adr)
+    (:md/bytes 5245)
+    (:md/sha256 "b69aa506d523ea264c0f4cfbe6c053ba08e70f497c9698168b57be8c1e10ec91"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 3813)
+    (:md/sha256 "8b62da91728f404c7566c242042ccc240e6be188b46f7153b43ac07abed06f2a"))
+
+)

@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivatePipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    declaredAt: {
+      displayName: 'DeclaredAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -41,11 +53,17 @@ export namespace deactivatePipeline {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isDeactivated: {
+      displayName: 'IsDeactivated';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     pipelineName: {
       displayName: 'PipelineName';
@@ -53,22 +71,10 @@ export namespace deactivatePipeline {
       nullable: false;
       type: 'string';
     };
-    requiresCapabilities: {
-      displayName: 'RequiresCapabilities';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    triggerTopic: {
-      displayName: 'TriggerTopic';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    triggerType: {
-      displayName: 'TriggerType';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +92,14 @@ export namespace deactivatePipeline {
   };
 
   /**
-   * Mark a pipeline declaration as inactive without deleting it.
+   * Deactivates a declared pipeline, preventing further execution.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly declaredAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +109,13 @@ export namespace deactivatePipeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeactivated: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pipelineName: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresCapabilities?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly triggerTopic: ActionParam.PrimitiveType<'string'>;
-
-    readonly triggerType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace deactivatePipeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a pipeline declaration as inactive without deleting it.
+     * Deactivates a declared pipeline, preventing further execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivatePipeline.Params,
@@ -132,29 +140,30 @@ export namespace deactivatePipeline {
 }
 
 /**
- * Mark a pipeline declaration as inactive without deleting it.
+ * Deactivates a declared pipeline, preventing further execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} declaredAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} isDeactivated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} pipelineName
- * @param {ActionParam.PrimitiveType<"string">} [requiresCapabilities]
- * @param {ActionParam.PrimitiveType<"string">} triggerTopic
- * @param {ActionParam.PrimitiveType<"string">} triggerType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivatePipeline extends ActionDefinition<deactivatePipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivatePipeline';
-    description: 'Mark a pipeline declaration as inactive without deleting it.';
+    description: 'Deactivates a declared pipeline, preventing further execution.';
     displayName: 'Deactivate Pipeline';
     modifiedEntities: {
       PipelineDeclaration: {

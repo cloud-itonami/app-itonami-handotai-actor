@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runVerificationCheck {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     checkName: {
       displayName: 'CheckName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    checkType: {
+      displayName: 'CheckType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,6 +47,12 @@ export namespace runVerificationCheck {
       nullable: false;
       type: 'string';
     };
+    executedAt: {
+      displayName: 'ExecutedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,23 +65,35 @@ export namespace runVerificationCheck {
       nullable: false;
       type: 'string';
     };
-    lastResult: {
-      displayName: 'LastResult';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastRunAt: {
-      displayName: 'LastRunAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    passedAssertions: {
+      displayName: 'PassedAssertions';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     requiresNetwork: {
       displayName: 'RequiresNetwork';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    totalAssertions: {
+      displayName: 'TotalAssertions';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +110,14 @@ export namespace runVerificationCheck {
   };
 
   /**
-   * Execute a structural or network verification check and record the result.
+   * Executes a structural or network verification check against the descriptor surface.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly checkName: ActionParam.PrimitiveType<'string'>;
+
+    readonly checkType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,15 +125,21 @@ export namespace runVerificationCheck {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastResult: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly passedAssertions?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requiresNetwork: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly totalAssertions?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace runVerificationCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a structural or network verification check and record the result.
+     * Executes a structural or network verification check against the descriptor surface.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runVerificationCheck.Params,
@@ -124,28 +164,33 @@ export namespace runVerificationCheck {
 }
 
 /**
- * Execute a structural or network verification check and record the result.
+ * Executes a structural or network verification check against the descriptor surface.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} checkName
+ * @param {ActionParam.PrimitiveType<"string">} checkType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} lastResult
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [passedAssertions]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"boolean">} requiresNetwork
+ * @param {ActionParam.PrimitiveType<"integer">} [totalAssertions]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runVerificationCheck extends ActionDefinition<runVerificationCheck.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runVerificationCheck';
-    description: 'Execute a structural or network verification check and record the result.';
+    description: 'Executes a structural or network verification check against the descriptor surface.';
     displayName: 'Run Verification Check';
     modifiedEntities: {
       VerificationCheck: {
