@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorDescriptor } from './ActorDescriptor.js';
+import type { IdentityClaim } from './IdentityClaim.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,46 @@ import type {
 
 export namespace VerificationCheck {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkName'
+    | 'checkType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastResult'
-    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'passedAssertions'
+    | 'repositoryAnchorId'
     | 'requiresNetwork'
+    | 'totalAssertions'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly verifiedActor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly identityClaim: $SingleLinkAccessor<IdentityClaim>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CheckName'
      */
     readonly checkName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckType'
+     */
+    readonly checkType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +78,12 @@ export namespace VerificationCheck {
     /**
      *   property status: active
      *
+     *   display name: 'ExecutedAt'
+     */
+    readonly executedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +96,33 @@ export namespace VerificationCheck {
     /**
      *   property status: active
      *
-     *   display name: 'LastResult'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastResult: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'PassedAssertions'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly passedAssertions: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RequiresNetwork'
      */
     readonly requiresNetwork: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalAssertions'
+     */
+    readonly totalAssertions: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface VerificationCheck extends $ObjectTypeDefinition {
     strictProps: VerificationCheck.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VerificationCheck';
-    description: 'A single structural or network assertion checked by verify-descriptor.cljk.';
+    description: 'A structural or network verification check performed against the actor descriptor surface.';
     displayName: 'Verification Check';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface VerificationCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      verifiedActor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      identityClaim: $ObjectMetadata.Link<IdentityClaim, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +189,21 @@ export interface VerificationCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CheckName'
        */
       checkName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckType'
+       */
+      checkType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +225,12 @@ export interface VerificationCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExecutedAt'
+       */
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +243,33 @@ export interface VerificationCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastResult'
+       *   display name: 'OntologyVerificationState'
        */
-      lastResult: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'PassedAssertions'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      passedAssertions: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RequiresNetwork'
        */
       requiresNetwork: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalAssertions'
+       */
+      totalAssertions: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

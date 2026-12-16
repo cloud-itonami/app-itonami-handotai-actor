@@ -18,31 +18,44 @@ import type {
 
 export namespace PipelineDeclaration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'declaredAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isDeactivated'
+    | 'ontologyVerificationState'
     | 'pipelineName'
-    | 'requiresCapabilities'
-    | 'triggerTopic'
-    | 'triggerType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringActor: $SingleLinkAccessor<ActorDescriptor>;
-    readonly triggeringComponent: $SingleLinkAccessor<MeshComponent>;
+    readonly actorDescriptor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly executingComponents: MeshComponent.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeclaredAt'
+     */
+    readonly declaredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +83,15 @@ export namespace PipelineDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsDeactivated'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isDeactivated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +101,9 @@ export namespace PipelineDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresCapabilities'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresCapabilities: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TriggerTopic'
-     */
-    readonly triggerTopic: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TriggerType'
-     */
-    readonly triggerType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
     strictProps: PipelineDeclaration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipelineDeclaration';
-    description: 'A declared pipeline entry within the actor manifest — what the actor promises to run.';
+    description: 'A declared pipeline within the actor descriptor, specifying execution mode and governance constraints.';
     displayName: 'Pipeline Declaration';
     icon: {
       type: 'blueprint';
@@ -148,14 +155,14 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringActor: $ObjectMetadata.Link<ActorDescriptor, false>;
-      triggeringComponent: $ObjectMetadata.Link<MeshComponent, false>;
+      actorDescriptor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      executingComponents: $ObjectMetadata.Link<MeshComponent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +171,21 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeclaredAt'
+       */
+      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +213,15 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsDeactivated'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeactivated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +231,9 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresCapabilities'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TriggerTopic'
-       */
-      triggerTopic: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TriggerType'
-       */
-      triggerType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

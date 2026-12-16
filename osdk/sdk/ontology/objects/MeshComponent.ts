@@ -18,26 +18,35 @@ import type {
 
 export namespace MeshComponent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'placementSpread'
+    | 'ontologyVerificationState'
     | 'placementTier'
-    | 'requiresCapabilities'
+    | 'repositoryAnchorId'
+    | 'requiredCapabilities'
     | 'scale'
     | 'sourcePath'
+    | 'triggerTopic'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostingActor: $SingleLinkAccessor<ActorDescriptor>;
-    readonly triggeredPipelines: PipelineDeclaration.ObjectSet;
+    readonly actorDescriptor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly pipelineDeclaration: $SingleLinkAccessor<PipelineDeclaration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +86,9 @@ export namespace MeshComponent {
     /**
      *   property status: active
      *
-     *   display name: 'PlacementSpread'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly placementSpread: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +98,15 @@ export namespace MeshComponent {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresCapabilities'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresCapabilities: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiredCapabilities'
+     */
+    readonly requiredCapabilities: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,6 +119,12 @@ export namespace MeshComponent {
      *   display name: 'SourcePath'
      */
     readonly sourcePath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriggerTopic'
+     */
+    readonly triggerTopic: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface MeshComponent extends $ObjectTypeDefinition {
     strictProps: MeshComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshComponent';
-    description: 'A Kotoba mesh component declared in kotoba.app.edn with source, scale, and placement.';
+    description: 'A Kotoba mesh component declared in the actor manifest, defining execution topology and triggers.';
     displayName: 'Mesh Component';
     icon: {
       type: 'blueprint';
@@ -155,19 +176,25 @@ export interface MeshComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingActor: $ObjectMetadata.Link<ActorDescriptor, false>;
-      triggeredPipelines: $ObjectMetadata.Link<PipelineDeclaration, true>;
+      actorDescriptor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      pipelineDeclaration: $ObjectMetadata.Link<PipelineDeclaration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,9 +234,9 @@ export interface MeshComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlacementSpread'
+       *   display name: 'OntologyVerificationState'
        */
-      placementSpread: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,9 +246,15 @@ export interface MeshComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresCapabilities'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiredCapabilities'
+       */
+      requiredCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,6 +267,12 @@ export interface MeshComponent extends $ObjectTypeDefinition {
        *   display name: 'SourcePath'
        */
       sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriggerTopic'
+       */
+      triggerTopic: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

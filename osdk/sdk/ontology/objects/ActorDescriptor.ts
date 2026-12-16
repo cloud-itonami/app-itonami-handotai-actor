@@ -1,10 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PipelineDeclaration } from './PipelineDeclaration.js';
-import type { MeshComponent } from './MeshComponent.js';
-import type { VerificationCheck } from './VerificationCheck.js';
 import type { IdentityClaim } from './IdentityClaim.js';
+import type { MeshComponent } from './MeshComponent.js';
+import type { PipelineDeclaration } from './PipelineDeclaration.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,28 +21,38 @@ import type {
 
 export namespace ActorDescriptor {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didWeb'
+    | 'didIdentifier'
     | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'isicRev5Code'
-    | 'originFamily'
-    | 'riskLevel'
+    | 'manifestCid'
+    | 'ontologyVerificationState'
+    | 'registryTier'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'westPath';
+    | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly identityClaims: IdentityClaim.ObjectSet;
     readonly meshComponents: MeshComponent.ObjectSet;
     readonly pipelineDeclarations: PipelineDeclaration.ObjectSet;
-    readonly verificationChecks: VerificationCheck.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +62,9 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'DidWeb'
+     *   display name: 'DidIdentifier'
      */
-    readonly didWeb: $PropType['string'] | undefined;
+    readonly didIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +98,39 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsicRev5Code'
      */
     readonly isicRev5Code: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginFamily'
+     *   display name: 'ManifestCid'
      */
-    readonly originFamily: $PropType['string'] | undefined;
+    readonly manifestCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistryTier'
+     */
+    readonly registryTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,12 +143,6 @@ export namespace ActorDescriptor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WestPath'
-     */
-    readonly westPath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -150,7 +173,7 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     strictProps: ActorDescriptor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorDescriptor';
-    description: 'The identity surface of a named actor — what it declares, not what it implements.';
+    description: 'The identity surface of a semiconductor supply-chain actor, declaring what the actor is and what it requires.';
     displayName: 'Actor Descriptor';
     icon: {
       type: 'blueprint';
@@ -159,21 +182,28 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       identityClaims: $ObjectMetadata.Link<IdentityClaim, true>;
       meshComponents: $ObjectMetadata.Link<MeshComponent, true>;
       pipelineDeclarations: $ObjectMetadata.Link<PipelineDeclaration, true>;
-      verificationChecks: $ObjectMetadata.Link<VerificationCheck, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +213,9 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidWeb'
+       *   display name: 'DidIdentifier'
        */
-      didWeb: $PropertyDef<'string', 'nullable', 'single'>;
+      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +249,39 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsicRev5Code'
        */
       isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginFamily'
+       *   display name: 'ManifestCid'
        */
-      originFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      manifestCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistryTier'
+       */
+      registryTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,12 +294,6 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WestPath'
-       */
-      westPath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ActorDescriptor';
     status: 'ACTIVE';
